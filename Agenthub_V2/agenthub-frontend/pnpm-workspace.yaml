@@ -1,0 +1,4 @@
+# pnpm 11 安全策略：允许以下依赖执行构建脚本（esbuild 需要安装二进制）
+onlyBuiltDependencies:
+  - esbuild
+  - vue-demi

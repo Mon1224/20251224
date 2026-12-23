@@ -1,0 +1,312 @@
+{
+  "meta": {
+    "label": "v2-optimized",
+    "started_at": "2026-12-01T13:10:53",
+    "base_url": "http://127.0.0.1:8081",
+    "metrics_version": "v1",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "finished_at": "2026-12-01T13:12:19"
+  },
+  "functional": {
+    "tests": {
+      "command": "mvn test",
+      "exit_code": 0,
+      "duration_s": 60.4,
+      "total": 26,
+      "passed": 26,
+      "failed": 0,
+      "suites": [
+        {
+          "name": "com.agenthub.AdminFlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.AgentHubApplicationTests",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.auth.LoginFlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.BillingFlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.common.result.ResultTest",
+          "tests": 3,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.GovernanceFlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.KnowledgeOptimizationTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase1FlowTest",
+          "tests": 3,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase2FlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase3FlowTest",
+          "tests": 4,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase4FlowTest",
+          "tests": 2,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase5FlowTest",
+          "tests": 4,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase6FlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase7FlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.ReliabilityFlowTest",
+          "tests": 1,
+          "failures": 0
+        }
+      ],
+      "stdout_tail": ""
+    },
+    "e2e": {
+      "ok": false,
+      "steps": [
+        {
+          "step": "login",
+          "ok": true,
+          "detail": "ace4817cb20d46158ee6f9d0022714f8"
+        },
+        {
+          "step": "sign",
+          "ok": true,
+          "detail": {
+            "reward": 500,
+            "credits": 500,
+            "signedDate": "2026-12-01"
+          }
+        },
+        {
+          "step": "wallet",
+          "ok": true,
+          "detail": {
+            "credits": 500,
+            "frozenQuota": 0
+          }
+        },
+        {
+          "step": "agent-detail(cache)",
+          "ok": true,
+          "detail": "平台小助手"
+        },
+        {
+          "step": "agent-market",
+          "ok": true,
+          "detail": 11
+        },
+        {
+          "step": "workflow-publish-like-collect",
+          "ok": true,
+          "detail": 96
+        },
+        {
+          "step": "package-order-pay",
+          "ok": true,
+          "detail": 666301963373117481
+        },
+        {
+          "step": "ai-task",
+          "ok": false,
+          "error": "org.springframework.web.reactive.function.client.WebClientResponseException$BadRequest: 400 Bad Request from POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
+        },
+        {
+          "step": "rag-upload-parse",
+          "ok": true,
+          "detail": 666301967668084739
+        }
+      ]
+    }
+  },
+  "performance": {
+    "agent_list": {
+      "name": "agent-list",
+      "requests": 400,
+      "success": 400,
+      "failed": 0,
+      "failures": [],
+      "duration_s": 0.53,
+      "qps": 750.4,
+      "avg_ms": 25.0,
+      "p50_ms": 17.8,
+      "p95_ms": 70.8,
+      "p99_ms": 143.1,
+      "max_ms": 246.6
+    },
+    "agent_detail": {
+      "name": "agent-detail",
+      "requests": 400,
+      "success": 400,
+      "failed": 0,
+      "failures": [],
+      "duration_s": 0.11,
+      "qps": 3484.4,
+      "avg_ms": 5.3,
+      "p50_ms": 4.7,
+      "p95_ms": 10.0,
+      "p99_ms": 15.6,
+      "max_ms": 25.8
+    },
+    "login": {
+      "name": "login",
+      "requests": 100,
+      "success": 100,
+      "failed": 0,
+      "failures": [],
+      "duration_s": 0.36,
+      "qps": 276.5,
+      "avg_ms": 69.1,
+      "p50_ms": 75.8,
+      "p95_ms": 124.1,
+      "p99_ms": 152.6,
+      "max_ms": 152.6
+    },
+    "seckill": {
+      "name": "seckill",
+      "requests": 200,
+      "success": 150,
+      "failed": 50,
+      "failures": [],
+      "duration_s": 0.27,
+      "qps": 736.7,
+      "avg_ms": 52.8,
+      "p50_ms": 50.5,
+      "p95_ms": 91.2,
+      "p99_ms": 97.6,
+      "max_ms": 102.1,
+      "stock_initial": 150,
+      "success_orders": 150,
+      "stock_shortage": 50,
+      "other_errors": 0,
+      "db_stock_after": 0,
+      "oversold": 0
+    },
+    "community": {
+      "name": "community-write",
+      "requests": 60,
+      "success": 60,
+      "failed": 0,
+      "failures": [],
+      "duration_s": 0.26,
+      "qps": 234.7,
+      "avg_ms": 47.8,
+      "p50_ms": 47.3,
+      "p95_ms": 69.9,
+      "p99_ms": 79.3,
+      "max_ms": 79.3
+    }
+  },
+  "ai": {
+    "name": "ai-task-e2e",
+    "requests": 3,
+    "completed": 0,
+    "avg_ms": 589.2,
+    "p50_ms": 610.9,
+    "p95_ms": 612.7,
+    "details": [
+      {
+        "index": 0,
+        "status": 4,
+        "latency_ms": 612.7,
+        "result_preview": ""
+      },
+      {
+        "index": 1,
+        "status": 4,
+        "latency_ms": 544.1,
+        "result_preview": ""
+      },
+      {
+        "index": 2,
+        "status": 4,
+        "latency_ms": 610.9,
+        "result_preview": ""
+      }
+    ]
+  },
+  "rag": {
+    "ok": true,
+    "parse_ms": 2219.7,
+    "ready": true,
+    "search_p50_ms": 369.0,
+    "search_p95_ms": 476.4,
+    "search_hits": 1
+  },
+  "resources": {
+    "java_pid": 18384,
+    "rss_mb": 386.6,
+    "threads": 132
+  },
+  "verdict": {
+    "F1 自动化测试": {
+      "ok": true,
+      "detail": "26/26"
+    },
+    "F2 端到端冒烟": {
+      "ok": false,
+      "detail": "全链路"
+    },
+    "R1 Agent 列表": {
+      "ok": true,
+      "detail": "QPS=750.4 P99=143.1ms err=0"
+    },
+    "R2 Agent 详情": {
+      "ok": true,
+      "detail": "QPS=3484.4 P99=15.6ms err=0"
+    },
+    "W1 秒杀": {
+      "ok": true,
+      "detail": "成功=150 超卖=0 库存=0"
+    },
+    "W2 登录": {
+      "ok": true,
+      "detail": "QPS=276.5 err=0"
+    },
+    "W3 社区写": {
+      "ok": true,
+      "detail": "QPS=234.7 err=0"
+    },
+    "A1 AI 任务": {
+      "ok": false,
+      "detail": "0/3 P50=610.9ms"
+    },
+    "G1 RAG 解析": {
+      "ok": true,
+      "detail": "耗时=2219.7ms"
+    }
+  }
+}

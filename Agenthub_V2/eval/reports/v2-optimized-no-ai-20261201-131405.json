@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "label": "v2-optimized-no-ai",
+    "started_at": "2026-12-01T13:12:46",
+    "base_url": "http://127.0.0.1:8081",
+    "metrics_version": "v1",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "finished_at": "2026-12-01T13:14:05"
+  },
+  "functional": {
+    "tests": {
+      "command": "mvn test",
+      "exit_code": 0,
+      "duration_s": 58.7,
+      "total": 26,
+      "passed": 26,
+      "failed": 0,
+      "suites": [
+        {
+          "name": "com.agenthub.AdminFlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.AgentHubApplicationTests",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.auth.LoginFlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.BillingFlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.common.result.ResultTest",
+          "tests": 3,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.GovernanceFlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.KnowledgeOptimizationTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase1FlowTest",
+          "tests": 3,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase2FlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase3FlowTest",
+          "tests": 4,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase4FlowTest",
+          "tests": 2,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase5FlowTest",
+          "tests": 4,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase6FlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase7FlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.ReliabilityFlowTest",
+          "tests": 1,
+          "failures": 0
+        }
+      ],
+      "stdout_tail": ""
+    },
+    "e2e": {
+      "ok": true,
+      "steps": [
+        {
+          "step": "login",
+          "ok": true,
+          "detail": "f15b808dc26e4ec6b3c500d322ed48fa"
+        },
+        {
+          "step": "sign",
+          "ok": true,
+          "detail": {
+            "reward": 500,
+            "credits": 500,
+            "signedDate": "2026-12-01"
+          }
+        },
+        {
+          "step": "wallet",
+          "ok": true,
+          "detail": {
+            "credits": 500,
+            "frozenQuota": 0
+          }
+        },
+        {
+          "step": "agent-detail(cache)",
+          "ok": true,
+          "detail": "平台小助手"
+        },
+        {
+          "step": "agent-market",
+          "ok": true,
+          "detail": 12
+        },
+        {
+          "step": "workflow-publish-like-collect",
+          "ok": true,
+          "detail": 160
+        },
+        {
+          "step": "package-order-pay",
+          "ok": true,
+          "detail": 666302435819520205
+        },
+        {
+          "step": "ai-task",
+          "ok": true,
+          "detail": "skipped (--skip-ai)"
+        },
+        {
+          "step": "rag-upload-parse",
+          "ok": true,
+          "detail": 666302435819520007
+        }
+      ]
+    }
+  },
+  "performance": {
+    "agent_list": {
+      "name": "agent-list",
+      "requests": 400,
+      "success": 400,
+      "failed": 0,
+      "failures": [],
+      "duration_s": 0.3,
+      "qps": 1352.5,
+      "avg_ms": 11.0,
+      "p50_ms": 7.8,
+      "p95_ms": 28.5,
+      "p99_ms": 66.5,
+      "max_ms": 95.2
+    },
+    "agent_detail": {
+      "name": "agent-detail",
+      "requests": 400,
+      "success": 400,
+      "failed": 0,
+      "failures": [],
+      "duration_s": 0.1,
+      "qps": 3811.3,
+      "avg_ms": 4.6,
+      "p50_ms": 3.9,
+      "p95_ms": 10.0,
+      "p99_ms": 13.8,
+      "max_ms": 17.3
+    },
+    "login": {
+      "name": "login",
+      "requests": 100,
+      "success": 100,
+      "failed": 0,
+      "failures": [],
+      "duration_s": 0.21,
+      "qps": 467.9,
+      "avg_ms": 37.1,
+      "p50_ms": 25.1,
+      "p95_ms": 93.9,
+      "p99_ms": 108.6,
+      "max_ms": 108.6
+    },
+    "seckill": {
+      "name": "seckill",
+      "requests": 200,
+      "success": 150,
+      "failed": 50,
+      "failures": [],
+      "duration_s": 0.18,
+      "qps": 1134.8,
+      "avg_ms": 14.3,
+      "p50_ms": 13.9,
+      "p95_ms": 25.4,
+      "p99_ms": 37.0,
+      "max_ms": 39.0,
+      "stock_initial": 150,
+      "success_orders": 150,
+      "stock_shortage": 50,
+      "other_errors": 0,
+      "db_stock_after": 0,
+      "oversold": 0
+    },
+    "community": {
+      "name": "community-write",
+      "requests": 60,
+      "success": 60,
+      "failed": 0,
+      "failures": [],
+      "duration_s": 0.22,
+      "qps": 278.1,
+      "avg_ms": 60.4,
+      "p50_ms": 50.9,
+      "p95_ms": 104.0,
+      "p99_ms": 113.4,
+      "max_ms": 113.4
+    }
+  },
+  "ai": {
+    "skipped": true
+  },
+  "rag": {
+    "ok": true,
+    "parse_ms": 2305.9,
+    "ready": true,
+    "search_p50_ms": 356.4,
+    "search_p95_ms": 372.9,
+    "search_hits": 1
+  },
+  "resources": {
+    "java_pid": 18384,
+    "rss_mb": 385.4,
+    "threads": 112
+  },
+  "verdict": {
+    "F1 自动化测试": {
+      "ok": true,
+      "detail": "26/26"
+    },
+    "F2 端到端冒烟": {
+      "ok": true,
+      "detail": "全链路"
+    },
+    "R1 Agent 列表": {
+      "ok": true,
+      "detail": "QPS=1352.5 P99=66.5ms err=0"
+    },
+    "R2 Agent 详情": {
+      "ok": true,
+      "detail": "QPS=3811.3 P99=13.8ms err=0"
+    },
+    "W1 秒杀": {
+      "ok": true,
+      "detail": "成功=150 超卖=0 库存=0"
+    },
+    "W2 登录": {
+      "ok": true,
+      "detail": "QPS=467.9 err=0"
+    },
+    "W3 社区写": {
+      "ok": true,
+      "detail": "QPS=278.1 err=0"
+    },
+    "A1 AI 任务": {
+      "ok": true,
+      "detail": "跳过（--skip-ai，上游账号欠费）"
+    },
+    "G1 RAG 解析": {
+      "ok": true,
+      "detail": "耗时=2305.9ms"
+    }
+  }
+}

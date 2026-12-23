@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "label": "baseline",
+    "started_at": "2026-11-30T19:40:06",
+    "base_url": "http://127.0.0.1:8081",
+    "metrics_version": "v1",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "finished_at": "2026-11-30T19:41:27"
+  },
+  "functional": {
+    "tests": {
+      "command": "mvn test",
+      "exit_code": 0,
+      "duration_s": 52.5,
+      "total": 21,
+      "passed": 21,
+      "failed": 0,
+      "suites": [
+        {
+          "name": "com.agenthub.AgentHubApplicationTests",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.auth.LoginFlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.common.result.ResultTest",
+          "tests": 3,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase1FlowTest",
+          "tests": 3,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase2FlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase3FlowTest",
+          "tests": 4,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase4FlowTest",
+          "tests": 2,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase5FlowTest",
+          "tests": 4,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase6FlowTest",
+          "tests": 1,
+          "failures": 0
+        },
+        {
+          "name": "com.agenthub.Phase7FlowTest",
+          "tests": 1,
+          "failures": 0
+        }
+      ],
+      "stdout_tail": ""
+    },
+    "e2e": {
+      "ok": true,
+      "steps": [
+        {
+          "step": "login",
+          "ok": true,
+          "detail": "d8dc12332a4b492a8e5038abebaa1484"
+        },
+        {
+          "step": "sign",
+          "ok": true,
+          "detail": {
+            "reward": 500,
+            "credits": 500,
+            "signedDate": "2026-11-30"
+          }
+        },
+        {
+          "step": "wallet",
+          "ok": true,
+          "detail": {
+            "credits": 500,
+            "frozenQuota": 0
+          }
+        },
+        {
+          "step": "agent-detail(cache)",
+          "ok": true,
+          "detail": "平台小助手"
+        },
+        {
+          "step": "agent-market",
+          "ok": true,
+          "detail": 1
+        },
+        {
+          "step": "workflow-publish-like-collect",
+          "ok": true,
+          "detail": 13
+        },
+        {
+          "step": "package-order-pay",
+          "ok": true,
+          "detail": 666031139915300887
+        },
+        {
+          "step": "ai-task",
+          "ok": true,
+          "detail": "AgentHub 是一个汇聚各类 AI 智能体（Agent）应用的平台，支持一键安装、按需调用，并提供 Token 额度"
+        },
+        {
+          "step": "rag-upload-parse",
+          "ok": true,
+          "detail": 666031148505235459
+        }
+      ]
+    }
+  },
+  "performance": {
+    "agent_list": {
+      "name": "agent-list",
+      "requests": 400,
+      "success": 400,
+      "failed": 0,
+      "failures": [],
+      "duration_s": 0.4,
+      "qps": 988.5,
+      "avg_ms": 18.9,
+      "p50_ms": 12.2,
+      "p95_ms": 57.8,
+      "p99_ms": 131.6,
+      "max_ms": 166.1
+    },
+    "agent_detail": {
+      "name": "agent-detail",
+      "requests": 400,
+      "success": 400,
+      "failed": 0,
+      "failures": [],
+      "duration_s": 0.15,
+      "qps": 2606.8,
+      "avg_ms": 7.4,
+      "p50_ms": 5.9,
+      "p95_ms": 22.9,
+      "p99_ms": 29.8,
+      "max_ms": 35.0
+    },
+    "login": {
+      "name": "login",
+      "requests": 100,
+      "success": 100,
+      "failed": 0,
+      "failures": [],
+      "duration_s": 0.32,
+      "qps": 309.1,
+      "avg_ms": 61.1,
+      "p50_ms": 54.5,
+      "p95_ms": 134.1,
+      "p99_ms": 145.7,
+      "max_ms": 145.7
+    },
+    "seckill": {
+      "name": "seckill",
+      "requests": 200,
+      "success": 150,
+      "failed": 50,
+      "failures": [],
+      "duration_s": 0.24,
+      "qps": 840.9,
+      "avg_ms": 42.8,
+      "p50_ms": 42.9,
+      "p95_ms": 83.0,
+      "p99_ms": 96.1,
+      "max_ms": 100.5,
+      "stock_initial": 150,
+      "success_orders": 150,
+      "stock_shortage": 50,
+      "other_errors": 0,
+      "db_stock_after": 0,
+      "oversold": 0
+    },
+    "community": {
+      "name": "community-write",
+      "requests": 60,
+      "success": 60,
+      "failed": 0,
+      "failures": [],
+      "duration_s": 0.22,
+      "qps": 274.5,
+      "avg_ms": 55.2,
+      "p50_ms": 43.6,
+      "p95_ms": 96.7,
+      "p99_ms": 105.8,
+      "max_ms": 105.8
+    }
+  },
+  "ai": {
+    "name": "ai-task-e2e",
+    "requests": 3,
+    "completed": 3,
+    "avg_ms": 1830.1,
+    "p50_ms": 1712.2,
+    "p95_ms": 2163.0,
+    "details": [
+      {
+        "index": 0,
+        "status": 3,
+        "latency_ms": 1615.0,
+        "result_preview": "AgentHub 是一个汇聚各类智能体（Agent）应用的一站式平台，用户可轻松发现、安装和使用丰富多样的 AI 工具，"
+      },
+      {
+        "index": 1,
+        "status": 3,
+        "latency_ms": 1712.2,
+        "result_preview": "AgentHub 是一个汇聚各类智能体（Agent）应用的一站式平台，用户可轻松发现、安装和使用丰富多样的 AI 工具，"
+      },
+      {
+        "index": 2,
+        "status": 3,
+        "latency_ms": 2163.0,
+        "result_preview": "AgentHub 是一个汇聚各类智能 Agent 应用的一站式平台，用户可轻松发现、安装和使用各类 AI 助手（如周报生"
+      }
+    ]
+  },
+  "rag": {
+    "ok": true,
+    "parse_ms": 2205.1,
+    "ready": true,
+    "search_p50_ms": 306.0,
+    "search_p95_ms": 330.3,
+    "search_hits": 1
+  },
+  "resources": {
+    "java_pid": 7240,
+    "rss_mb": 554.7,
+    "threads": 39
+  },
+  "verdict": {
+    "F1 自动化测试": {
+      "ok": true,
+      "detail": "21/21"
+    },
+    "F2 端到端冒烟": {
+      "ok": true,
+      "detail": "全链路"
+    },
+    "R1 Agent 列表": {
+      "ok": true,
+      "detail": "QPS=988.5 P99=131.6ms err=0"
+    },
+    "R2 Agent 详情": {
+      "ok": true,
+      "detail": "QPS=2606.8 P99=29.8ms err=0"
+    },
+    "W1 秒杀": {
+      "ok": true,
+      "detail": "成功=150 超卖=0 库存=0"
+    },
+    "W2 登录": {
+      "ok": true,
+      "detail": "QPS=309.1 err=0"
+    },
+    "W3 社区写": {
+      "ok": true,
+      "detail": "QPS=274.5 err=0"
+    },
+    "A1 AI 任务": {
+      "ok": true,
+      "detail": "3/3 P50=1712.2ms"
+    },
+    "G1 RAG 解析": {
+      "ok": true,
+      "detail": "耗时=2205.1ms"
+    }
+  }
+}

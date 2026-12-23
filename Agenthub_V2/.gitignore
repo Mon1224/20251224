@@ -1,0 +1,33 @@
+# IDE
+.idea/
+*.iml
+
+# Java build output
+agenthub-backend/target/
+
+# Frontend build output / dependencies
+agenthub-frontend/node_modules/
+agenthub-frontend/dist/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+logs/
+agenthub-backend/logs/
+deploy/logs/
+
+# Runtime data
+agenthub-backend/uploads/
+deploy/temp/
+
+# Local toolchain / offline maven repo (too large for Git)
+.m2repo/
+tools/
+
+# Local secrets (copy application.example.yaml -> application.yaml and fill in your own values)
+agenthub-backend/src/main/resources/application.yaml
+.env
+.env.*

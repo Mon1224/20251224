@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.agenthub.commerce.mapper.PackageMapper">
+
+    <select id="queryPackageList" resultType="com.agenthub.commerce.vo.PackageVO">
+        SELECT
+            p.`id`, p.`title`, p.`sub_title`, p.`rules`, p.`pay_value`, p.`actual_value`,
+            p.`type`, p.`status`, s.`stock`, s.`begin_time`, s.`end_time`
+        FROM tb_package p
+        LEFT JOIN tb_seckill_package s ON p.id = s.package_id
+        WHERE p.status = 1
+        ORDER BY p.pay_value ASC
+    </select>
+</mapper>

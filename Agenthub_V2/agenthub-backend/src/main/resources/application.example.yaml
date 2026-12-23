@@ -1,0 +1,119 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: agenthub
+  ai:
+    openai:
+      # 阿里云百炼 OpenAI 兼容端点；密钥优先取环境变量 DASHSCOPE_API_KEY
+      api-key: ${DASHSCOPE_API_KEY:your-dashscope-api-key}
+      base-url: https://dashscope.aliyuncs.com/compatible-mode
+      chat:
+        options:
+          model: deepseek-v4.1-flash
+          temperature: 0.7
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/agenthub?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&characterEncoding=utf8
+    username: root
+    password: ${MYSQL_PASSWORD:your-mysql-password}
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password: ${REDIS_PASSWORD:your-redis-password}
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 10
+          min-idle: 1
+          time-between-eviction-runs: 10s
+  jackson:
+    default-property-inclusion: non_null # JSON 处理时忽略空字段
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+
+mybatis-plus:
+  type-aliases-package: com.agenthub.user.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+agenthub:
+  sign:
+    # 每日签到奖励额度（Token 点数）
+    reward-quota: 500
+  order:
+    # 未支付订单自动关闭时间（分钟）
+    pay-timeout-minutes: 15
+  quota:
+    # 多少 Token 折合 1 点平台额度（默认 1:1；V2 起主要使用 pricing 按模型计费）
+    tokens-per-credit: 1.0
+    # 冻结时按输出上限预估（与模型 maxTokens 保持一致）
+    max-output-tokens: 2048
+  pricing:
+    # 模型单价：每千 Token 折合的积分（V1 默认 1000/1000 等价 1 Token=1 积分）
+    # 注意：模型标识含 "."，YAML 需用 "[key]" 包裹，避免被当作嵌套路径解析
+    models:
+      "[deepseek-v4.1-flash]":
+        input-credits-per-1k: 1000
+        output-credits-per-1k: 1000
+      "[qwen-plus]":
+        input-credits-per-1k: 800
+        output-credits-per-1k: 1200
+    default-price:
+      input-credits-per-1k: 1000
+      output-credits-per-1k: 1000
+  platform:
+    # 平台月度模型成本预算（积分），运营看板用于成本控制与告警
+    monthly-budget-credits: 100000000
+    # AI 任务执行超时（分钟），超时任务由监督任务自动失败并释放冻结额度
+    task-timeout-minutes: 10
+    # 单用户最大并发任务数
+    max-user-tasks: 3
+    # 模型调用限流（每分钟）
+    model-rpm: 60
+  mq:
+    # 消息通道开关：true 使用 RocketMQ；false 使用进程内阻塞队列
+    # 本机原生 RocketMQ 4.9.7（NameServer/Broker 使用 JDK 8 运行，存储 D:/rocketmq/store）
+    enabled: true
+    namesrv-addr: 127.0.0.1:9876
+    topic: agenthub-seckill-order
+    producer-group: agenthub-seckill-producer
+    consumer-group: agenthub-seckill-consumer
+  rag:
+    # 本地推理 sidecar（Qwen3-Embedding-0.6B + bge-reranker-base）
+    embedding-url: http://127.0.0.1:8009
+    # Qdrant 向量库
+    qdrant-url: http://127.0.0.1:6333
+    collection: agenthub_docs
+    vector-size: 1024
+    chunk-size: 400
+    chunk-overlap: 80
+    retrieve-top-k: 8
+    rerank-top-n: 4
+    upload-dir: ${user.dir}/uploads/documents
+    # D. 混合检索（向量 + BM25）
+    hybrid-enabled: true
+    bm25-top-k: 20
+    bm25-max-docs: 300
+    bm25-stopwords-path: E:/models/Qdrantbm25/chinese.txt
+
+logging:
+  level:
+    com.agenthub: debug
+    org.apache.rocketmq: DEBUG
+  pattern:
+    dateformat: HH:mm:ss.SSS
+
+# F. 监控指标：Actuator + Micrometer（JVM / HTTP / 自定义业务指标）
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
